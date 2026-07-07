@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>&gt; project_keppler.sh</title>
+  <link rel="stylesheet" href="https://unpkg.com/terminal.css@0.7.2/dist/terminal.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <section class="er-landing" id="landing-screen">
+      <p class="er-landing-title">&gt; PROYECTO KEPPLER</p>
+      <p class="er-landing-status">Estado del sistema: 0%</p>
+
+      <div class="er-landing-body">
+        <p>Se detectaron doce fragmentos incompletos.</p>
+        <p>El sistema es incapaz de reconstruir la información por sí solo.</p>
+        <p>Tu misión consiste en recuperar la clave criptográfica.</p>
+        <p>Una vez obtenida, deberás conservarla.</p>
+        <p class="er-landing-warning">No habrá una segunda oportunidad para leer este mensaje.</p>
+        <p>Pulsa INICIAR cuando estés preparada.</p>
+      </div>
+
+      <div class="er-start-hold">
+        <button type="button" id="start-btn" class="btn btn-primary er-start-btn">INICIAR</button>
+        <div class="er-hold-bar">
+          <div class="er-hold-bar-fill" id="hold-bar-fill"></div>
+        </div>
+        <p class="er-start-instructions">Mantén presionado 5 segundos_</p>
+      </div>
+    </section>
+
+    <div id="app-content" class="hidden">
+    <header class="er-header">
+      <h1>&gt; PROJECT_KEPPLER.sh</h1>
+      <p class="er-subtitle">Clasificación: Confidencial</p>
+      <p>Estado: Misión pendiente</p>
+      <div class="er-progress" id="progress-label"></div>
+    </header>
+
+    <section class="er-global-unlock">
+      <form id="global-unlock-form" autocomplete="off">
+        <label for="global-password-input">&gt; Introduce una contraseña descifrada:</label>
+        <div class="er-global-unlock-row">
+          <input type="text" id="global-password-input" placeholder="contraseña" />
+          <button type="submit" class="btn btn-primary">DESBLOQUEAR</button>
+        </div>
+      </form>
+      <p class="er-error hidden" id="global-unlock-error">&gt; Contraseña incorrecta_</p>
+      <p class="er-success hidden" id="global-unlock-success">&gt; Fragmento desbloqueado_</p>
+    </section>
+
+    <div class="er-layout">
+      <nav class="er-nav" id="steps-nav" aria-label="Fragmentos del escape room">
+        <!-- fragmentos renderizados por JS -->
+      </nav>
+
+      <main class="er-content" id="content-area">
+        <p class="er-placeholder">&gt; Introduce una contraseña arriba o selecciona un fragmento ya desbloqueado_</p>
+      </main>
+    </div>
+
+    <section class="er-final hidden" id="final-section">
+      <hr />
+      <h2>&gt; MODULO_FINAL</h2>
+      <div id="final-lock-view">
+        <p>Has desbloqueado los 12 fragmentos. Introduce la clave maestra:</p>
+        <form id="final-form" autocomplete="off">
+          <input type="text" id="final-input" placeholder="clave maestra" />
+          <button type="submit" class="btn btn-primary">DESBLOQUEAR</button>
+        </form>
+        <p class="er-error hidden" id="final-error">&gt; Clave incorrecta. Intenta de nuevo_</p>
+      </div>
+
+      <div id="vigenere-module" class="hidden">
+        <h3>&gt; DESCIFRADOR VIGENÈRE</h3>
+        <label for="vigenere-cipher">Texto cifrado</label>
+        <textarea id="vigenere-cipher" rows="3"></textarea>
+
+        <label for="vigenere-key">Clave</label>
+        <input type="text" id="vigenere-key" readonly />
+
+        <label for="vigenere-output">Resultado</label>
+        <textarea id="vigenere-output" rows="3" readonly></textarea>
+      </div>
+    </section>
+    </div>
+
+    <button id="reset-btn" class="btn er-reset" title="Solo para pruebas — borra todo el progreso, incluida la landing">
+      reset progreso (debug)
+    </button>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/vigenere.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
