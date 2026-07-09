@@ -1,10 +1,10 @@
 // ============================================================
 // LÓGICA DEL ESCAPE ROOM
 // ============================================================
-// No existe un orden fijo para desbloquear los 12 fragmentos.
+// No existe un orden fijo para desbloquear los 12 registros.
 // El estado guarda el orden en que el usuario los va descubriendo
 // (state.unlockedOrder), y la navegación se construye a partir de eso:
-// los fragmentos bloqueados se muestran todos igual ("********"),
+// los registros bloqueados se muestran todos igual ("********"),
 // sin revelar cuál corresponde a cuál.
 // ============================================================
 
@@ -57,26 +57,26 @@ function discoveryIndex(stepId) {
 
 function renderProgressLabel() {
   const label = document.getElementById("progress-label");
-  label.textContent = `[ ${unlockedCount()} / ${STEPS.length} fragmentos desbloqueados ]`;
+  label.textContent = `[ ${unlockedCount()} / ${STEPS.length} registros desbloqueados ]`;
 }
 
 function renderNav() {
   const nav = document.getElementById("steps-nav");
   nav.innerHTML = "";
 
-  // Fragmentos desbloqueados, en el orden en que se fueron descubriendo.
+  // Registros desbloqueados, en el orden en que se fueron descubriendo.
   state.unlockedOrder.forEach((stepId, index) => {
     const btn = document.createElement("button");
     btn.className = "er-nav-item" + (stepId === currentStepId ? " active" : "");
     btn.innerHTML = `
-      <span>fragmento_${String(index + 1).padStart(2, "0")}</span>
+      <span>registro_${String(index + 1).padStart(2, "0")}</span>
       <span class="status-unlocked">[UNLOCKED]</span>
     `;
     btn.addEventListener("click", () => selectStep(stepId));
     nav.appendChild(btn);
   });
 
-  // Fragmentos aún no descubiertos: todos idénticos, sin revelar identidad ni orden.
+  // Registros aún no descubiertos: todos idénticos, sin revelar identidad ni orden.
   const lockedCount = STEPS.length - state.unlockedOrder.length;
   for (let i = 0; i < lockedCount; i++) {
     const placeholder = document.createElement("div");
@@ -95,12 +95,12 @@ function renderContent() {
 
   if (!step || !isStepUnlocked(step.id)) {
     currentStepId = null;
-    content.innerHTML = `<p class="er-placeholder">&gt; Introduce una contraseña arriba o selecciona un fragmento ya desbloqueado_</p>`;
+    content.innerHTML = `<p class="er-placeholder">&gt; Introduce una contraseña arriba o selecciona un registro ya desbloqueado_</p>`;
     return;
   }
 
   content.innerHTML = `
-    <h2>&gt; fragmento_${String(discoveryIndex(step.id)).padStart(2, "0")}</h2>
+    <h2>&gt; registro_${String(discoveryIndex(step.id)).padStart(2, "0")}</h2>
     <p class="er-passage">${step.passage}</p>
     <p class="er-hint">${step.hint}</p>
   `;
